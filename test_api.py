@@ -122,7 +122,7 @@ class TestStatusCodes:
     @pytest.mark.parametrize("code", [200, 201, 204, 301, 400, 401, 403, 404, 500, 503])
     def test_custom_status_code(self, code):
         """请求 /status/{code} 应返回对应的状态码"""
-        resp = requests.get(f"{BASE_URL}/status/{code}")
+        resp = requests.get(f"{BASE_URL}/status/{code}", allow_redirects=False)
         assert resp.status_code == code
 
 
