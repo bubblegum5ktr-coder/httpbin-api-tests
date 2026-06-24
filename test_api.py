@@ -7,11 +7,13 @@ pytest + requests API 功能测试 —— httpbin.org
     pytest test_api.py -v
 """
 
+import os
+
 import pytest
 import requests
 import time
 
-BASE_URL = "https://httpbin.org"
+BASE_URL = os.environ.get("HTTPBIN_URL", "https://httpbin.org")
 
 
 # =================================================================

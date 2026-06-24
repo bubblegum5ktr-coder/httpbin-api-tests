@@ -6,24 +6,28 @@
 
 - **测试网站：** [https://httpbin.org](https://httpbin.org)
 - **说明：** httpbin.org 是一个公开的 HTTP 测试服务，提供多种 API 端点
+- **环境隔离：** 内置本地模拟服务（mock_httpbin.py），不依赖公网 → 测试永不因外部服务宕机而失败
 
 ## 项目结构
 
 ```
 httpbin-api-tests/
-├── test_api.py     ← API 功能测试（26 个用例）
-└── reports/        ← 测试报告输出
+├── test_api.py       ← API 功能测试（34 个用例）
+├── mock_httpbin.py   ← httpbin 本地模拟服务
+├── conftest.py       ← pytest 配置（自动启停模拟服务）
+└── reports/          ← 测试报告输出
 ```
 
 ## 技术栈
 
 - **pytest** — 测试框架（fixture / 参数化 / 异常断言）
 - **requests** — HTTP 请求库
+- **FastAPI + uvicorn** — 本地测试桩服务
 
 ## 快速开始
 
 ```bash
-pip install pytest requests
+pip install pytest requests fastapi uvicorn
 pytest test_api.py -v
 ```
 
